@@ -9,7 +9,8 @@
     "start": "NODE_ENV=production npm start --prefix server"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7"
+    "concurrently": "^10.0.7",
+    "prettier": "3.10.1"
   },
   "keywords": [],
   "author": "",
