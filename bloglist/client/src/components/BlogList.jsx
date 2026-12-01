@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-const Bloglist = ({ blogs, like, remove, userId }) => {
+const Bloglist = ({ blogs }) => {
     return (
         <div>
             <h2>Blogs</h2>

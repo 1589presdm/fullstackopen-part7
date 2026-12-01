@@ -12,6 +12,7 @@ import Notification from './components/Notification'
 import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import Bloglist from './components/BlogList'
+import ErrorBoundary from './components/ErrorBoundary'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -107,12 +108,15 @@ const App = () => {
         </Toolbar>
       </AppBar>
 
-      <Routes>
-        <Route path="/login" element={<LoginForm login={login} />} />
-        <Route path='/create' element={user ? <BlogForm createBlog={addBlog} /> : <Navigate to="/login" replace />} />
-        <Route path="/blogs/:id" element={<Blog blogs={blogs} like={likeHandler} remove={removeHandler} userId={user?.id} />} />
-        <Route path="/" element={<Bloglist blogs={blogs} />} />
-      </Routes>
+      <ErrorBoundary>
+        <Routes>
+          <Route path="/login" element={<LoginForm login={login} />} />
+          <Route path='/create' element={user ? <BlogForm createBlog={addBlog} /> : <Navigate to="/login" replace />} />
+          <Route path="/blogs/:id" element={<Blog blogs={blogs} like={likeHandler} remove={removeHandler} userId={user?.id} />} />
+          <Route path="/" element={<Bloglist blogs={blogs} />} />
+        </Routes>
+      </ErrorBoundary>
+      
       <div>
         <Notification message={successMessage || errorMessage}
           type={errorMessage ? 'error' : 'success'} />
