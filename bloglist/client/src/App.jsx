@@ -13,6 +13,7 @@ import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import Bloglist from './components/BlogList'
 import ErrorBoundary from './components/ErrorBoundary'
+import NotFound from './components/NotFound'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -114,9 +115,10 @@ const App = () => {
           <Route path='/create' element={user ? <BlogForm createBlog={addBlog} /> : <Navigate to="/login" replace />} />
           <Route path="/blogs/:id" element={<Blog blogs={blogs} like={likeHandler} remove={removeHandler} userId={user?.id} />} />
           <Route path="/" element={<Bloglist blogs={blogs} />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </ErrorBoundary>
-      
+
       <div>
         <Notification message={successMessage || errorMessage}
           type={errorMessage ? 'error' : 'success'} />
