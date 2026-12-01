@@ -1,8 +1,5 @@
 import { useState, useEffect } from 'react'
-import {
-  Routes, Route, Link,
-  useNavigate, Navigate
-} from 'react-router-dom'
+import { Routes, Route, Link, useNavigate, Navigate } from 'react-router-dom'
 import { AppBar, Toolbar, Button } from '@mui/material'
 import Blog from './components/Blog'
 import blogService from './services/blogs'
@@ -23,9 +20,7 @@ const App = () => {
   const navigate = useNavigate()
 
   useEffect(() => {
-    blogService.getAll().then(blogs =>
-      setBlogs(blogs)
-    )
+    blogService.getAll().then((blogs) => setBlogs(blogs))
   }, [])
 
   useEffect(() => {
@@ -40,7 +35,7 @@ const App = () => {
   const handleLogout = () => {
     window.localStorage.removeItem('loggedUser')
     setUser(null)
-    navigate("/")
+    navigate('/')
   }
 
   const login = async (loginObject) => {
@@ -49,9 +44,8 @@ const App = () => {
       window.localStorage.setItem('loggedUser', JSON.stringify(user))
       setToken(user.token)
       setUser(user)
-      navigate("/")
-    }
-    catch {
+      navigate('/')
+    } catch {
       setErrorMessage('wrong credentials')
       setTimeout(() => {
         setErrorMessage(null)
@@ -60,24 +54,30 @@ const App = () => {
   }
 
   const likeHandler = async (id) => {
-    const blogToUpdate = blogs.find(b => b.id === id)
+    const blogToUpdate = blogs.find((b) => b.id === id)
     const updatedBlog = { ...blogToUpdate, likes: blogToUpdate.likes + 1 }
     const returnedBlog = await blogService.update(id, updatedBlog)
-    setBlogs(blogs.map(blog => blog.id !== id ? blog : returnedBlog))
+    setBlogs(blogs.map((blog) => (blog.id !== id ? blog : returnedBlog)))
   }
 
   const removeHandler = async (id) => {
-    const blogToDelete = blogs.find(b => b.id === id)
+    const blogToDelete = blogs.find((b) => b.id === id)
 
-    if (window.confirm(`Do you want to delete ${blogToDelete.title} from bloglist?`)) {
+    if (
+      window.confirm(
+        `Do you want to delete ${blogToDelete.title} from bloglist?`,
+      )
+    ) {
       try {
         await blogService.remove(blogToDelete.id)
-        setBlogs(blogs.filter(blog => blog.id !== id))
-        setSuccessfulMessage(`${blogToDelete.title} by ${blogToDelete.author} was deleted successfully`)
+        setBlogs(blogs.filter((blog) => blog.id !== id))
+        setSuccessfulMessage(
+          `${blogToDelete.title} by ${blogToDelete.author} was deleted successfully`,
+        )
         setTimeout(() => {
           setSuccessfulMessage(null)
         }, 5000)
-        navigate("/")
+        navigate('/')
       } catch (error) {
         setErrorMessage('you are not allowed to delete this blog')
         setTimeout(() => {
@@ -87,43 +87,78 @@ const App = () => {
     }
   }
 
-
   const addBlog = async (blogObject) => {
     const returnedBlog = await blogService.create(blogObject)
     setBlogs(blogs.concat(returnedBlog))
-    setSuccessfulMessage(`a new blog ${returnedBlog.title} by ${returnedBlog.author} added`)
+    setSuccessfulMessage(
+      `a new blog ${returnedBlog.title} by ${returnedBlog.author} added`,
+    )
     setTimeout(() => {
       setSuccessfulMessage(null)
     }, 5000)
-    navigate("/")
+    navigate('/')
   }
 
   return (
     <>
-      <AppBar position='static'>
+      <AppBar position="static">
         <Toolbar>
-          <Button color='inherit' component={Link} to="/">Blogs</Button>
-          {!user && (<Button color='inherit' component={Link} to="/login">LogIn</Button>)}
-          {user && (<Button color='inherit' component={Link} to="/create">New blog</Button>)}
-          {user && (<Button color='inherit' onClick={handleLogout}>LogOut</Button>)}
+          <Button color="inherit" component={Link} to="/">
+            Blogs
+          </Button>
+          {!user && (
+            <Button color="inherit" component={Link} to="/login">
+              LogIn
+            </Button>
+          )}
+          {user && (
+            <Button color="inherit" component={Link} to="/create">
+              New blog
+            </Button>
+          )}
+          {user && (
+            <Button color="inherit" onClick={handleLogout}>
+              LogOut
+            </Button>
+          )}
         </Toolbar>
       </AppBar>
 
       <ErrorBoundary>
         <Routes>
           <Route path="/login" element={<LoginForm login={login} />} />
-          <Route path='/create' element={user ? <BlogForm createBlog={addBlog} /> : <Navigate to="/login" replace />} />
-          <Route path="/blogs/:id" element={<Blog blogs={blogs} like={likeHandler} remove={removeHandler} userId={user?.id} />} />
+          <Route
+            path="/create"
+            element={
+              user ? (
+                <BlogForm createBlog={addBlog} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+          <Route
+            path="/blogs/:id"
+            element={
+              <Blog
+                blogs={blogs}
+                like={likeHandler}
+                remove={removeHandler}
+                userId={user?.id}
+              />
+            }
+          />
           <Route path="/" element={<Bloglist blogs={blogs} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </ErrorBoundary>
 
       <div>
-        <Notification message={successMessage || errorMessage}
-          type={errorMessage ? 'error' : 'success'} />
+        <Notification
+          message={successMessage || errorMessage}
+          type={errorMessage ? 'error' : 'success'}
+        />
       </div>
-
     </>
   )
 }

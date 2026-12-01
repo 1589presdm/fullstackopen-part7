@@ -1,5 +1,4 @@
-import { Alert } from "@mui/material"
-
+import { Alert } from '@mui/material'
 
 const Notification = ({ message, type }) => {
   if (message === null) {

@@ -6,13 +6,12 @@ const BlogForm = ({ createBlog }) => {
   const [newAuthor, setNewAuthor] = useState('')
   const [newUrl, setNewUrl] = useState('')
 
-
   const addBlog = (event) => {
     event.preventDefault()
     createBlog({
       title: newTitle,
       author: newAuthor,
-      url: newUrl
+      url: newUrl,
     })
 
     setNewTitle('')
@@ -22,38 +21,46 @@ const BlogForm = ({ createBlog }) => {
 
   return (
     <>
-      <Typography variant='h4' component='h2'>Create new blog</Typography>
-      <Box component='form' onSubmit={addBlog}
+      <Typography variant="h4" component="h2">
+        Create new blog
+      </Typography>
+      <Box
+        component="form"
+        onSubmit={addBlog}
         sx={{
           display: 'flex',
           flexDirection: 'column',
           gap: 2,
           width: 150,
-          mt: 3
-        }}>
+          mt: 3,
+        }}
+      >
         <TextField
-          label='title'
-          type='text'
+          label="title"
+          type="text"
           value={newTitle}
-          onChange={({ target }) => setNewTitle(target.value)} />
+          onChange={({ target }) => setNewTitle(target.value)}
+        />
 
         <TextField
-          label='author'
-          type='text'
+          label="author"
+          type="text"
           value={newAuthor}
-          onChange={({ target }) => setNewAuthor(target.value)} />
+          onChange={({ target }) => setNewAuthor(target.value)}
+        />
 
         <TextField
-          label='url'
-          type='text'
+          label="url"
+          type="text"
           value={newUrl}
-          onChange={({ target }) => setNewUrl(target.value)} />
+          onChange={({ target }) => setNewUrl(target.value)}
+        />
 
-        <Button type='submit' variant='contained'>Create</Button>
+        <Button type="submit" variant="contained">
+          Create
+        </Button>
       </Box>
     </>
-
-
   )
 }
 
