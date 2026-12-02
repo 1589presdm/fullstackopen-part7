@@ -11,13 +11,13 @@ import LoginForm from './components/LoginForm'
 import Bloglist from './components/BlogList'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
+import { useNotificationAction } from './useNotificationStore'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
-  const [errorMessage, setErrorMessage] = useState(null)
-  const [successMessage, setSuccessfulMessage] = useState(null)
   const [user, setUser] = useState(null)
   const navigate = useNavigate()
+  const { setNotification, clear } = useNotificationAction()
 
   useEffect(() => {
     blogService.getAll().then((blogs) => setBlogs(blogs))
@@ -46,9 +46,9 @@ const App = () => {
       setUser(user)
       navigate('/')
     } catch {
-      setErrorMessage('wrong credentials')
+      setNotification('wrong credentials', 'error')
       setTimeout(() => {
-        setErrorMessage(null)
+        clear()
       }, 5000)
     }
   }
@@ -71,17 +71,18 @@ const App = () => {
       try {
         await blogService.remove(blogToDelete.id)
         setBlogs(blogs.filter((blog) => blog.id !== id))
-        setSuccessfulMessage(
+        setNotification(
           `${blogToDelete.title} by ${blogToDelete.author} was deleted successfully`,
+          'success',
         )
         setTimeout(() => {
-          setSuccessfulMessage(null)
+          clear()
         }, 5000)
         navigate('/')
       } catch (error) {
-        setErrorMessage('you are not allowed to delete this blog')
+        setNotification('you are not allowed to delete this blog', 'error')
         setTimeout(() => {
-          setErrorMessage(null)
+          clear()
         }, 5000)
       }
     }
@@ -90,11 +91,12 @@ const App = () => {
   const addBlog = async (blogObject) => {
     const returnedBlog = await blogService.create(blogObject)
     setBlogs(blogs.concat(returnedBlog))
-    setSuccessfulMessage(
+    setNotification(
       `a new blog ${returnedBlog.title} by ${returnedBlog.author} added`,
+      'success',
     )
     setTimeout(() => {
-      setSuccessfulMessage(null)
+      clear()
     }, 5000)
     navigate('/')
   }
@@ -154,10 +156,7 @@ const App = () => {
       </ErrorBoundary>
 
       <div>
-        <Notification
-          message={successMessage || errorMessage}
-          type={errorMessage ? 'error' : 'success'}
-        />
+        <Notification />
       </div>
     </>
   )

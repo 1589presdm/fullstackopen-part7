@@ -1,13 +1,17 @@
 import { Alert } from '@mui/material'
+import { useNotification, useNotificationType } from '../useNotificationStore'
 
-const Notification = ({ message, type }) => {
-  if (message === null) {
+const Notification = () => {
+  const notification = useNotification()
+  const type = useNotificationType()
+
+  if (!notification) {
     return null
   }
 
   return (
     <Alert severity={type} sx={{ mt: 2 }}>
-      {message}
+      {notification}
     </Alert>
   )
 }
