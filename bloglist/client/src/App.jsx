@@ -12,16 +12,18 @@ import Bloglist from './components/BlogList'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
 import { useNotificationAction } from './useNotificationStore'
+import { useBlogs, useBlogsActions } from './store'
 
 const App = () => {
-  const [blogs, setBlogs] = useState([])
+  const { initialize, add } = useBlogsActions()
   const [user, setUser] = useState(null)
   const navigate = useNavigate()
+  const blogs = useBlogs()
   const { setNotification, clear } = useNotificationAction()
 
   useEffect(() => {
-    blogService.getAll().then((blogs) => setBlogs(blogs))
-  }, [])
+    blogService.getAll().then((blogs) => initialize(blogs))
+  }, [initialize])
 
   useEffect(() => {
     const loggedUserJSON = window.localStorage.getItem('loggedUser')
@@ -90,7 +92,7 @@ const App = () => {
 
   const addBlog = async (blogObject) => {
     const returnedBlog = await blogService.create(blogObject)
-    setBlogs(blogs.concat(returnedBlog))
+    add(returnedBlog)
     setNotification(
       `a new blog ${returnedBlog.title} by ${returnedBlog.author} added`,
       'success',
