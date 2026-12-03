@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { Routes, Route, Link, useNavigate, Navigate } from 'react-router-dom'
 import { AppBar, Toolbar, Button } from '@mui/material'
 import Blog from './components/Blog'
@@ -12,11 +12,12 @@ import Bloglist from './components/BlogList'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
 import { useNotificationAction } from './useNotificationStore'
-import { useBlogs, useBlogsActions } from './store'
+import { useBlogs, useBlogsActions, useUser, useUserActions } from './store'
 
 const App = () => {
   const { initialize, add, like, remove } = useBlogsActions()
-  const [user, setUser] = useState(null)
+  const user = useUser()
+  const { setUser } = useUserActions()
   const navigate = useNavigate()
   const blogs = useBlogs()
   const { setNotification, clear } = useNotificationAction()
