@@ -15,7 +15,7 @@ import { useNotificationAction } from './useNotificationStore'
 import { useBlogs, useBlogsActions } from './store'
 
 const App = () => {
-  const { initialize, add, like } = useBlogsActions()
+  const { initialize, add, like, remove } = useBlogsActions()
   const [user, setUser] = useState(null)
   const navigate = useNavigate()
   const blogs = useBlogs()
@@ -68,8 +68,7 @@ const App = () => {
       )
     ) {
       try {
-        await blogService.remove(blogToDelete.id)
-        setBlogs(blogs.filter((blog) => blog.id !== id))
+        await remove(id)
         setNotification(
           `${blogToDelete.title} by ${blogToDelete.author} was deleted successfully`,
           'success',

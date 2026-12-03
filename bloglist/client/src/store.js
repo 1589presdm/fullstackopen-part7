@@ -20,6 +20,12 @@ const useBlogsStore = create((set, get) => ({
         blogs: state.blogs.map((b) => (b.id === id ? updatedBlog : b)),
       }))
     },
+
+    remove: async (id) => {
+      await blogService.remove(id)
+
+      set((state) => ({ blogs: state.blogs.filter((b) => b.id !== id) }))
+    },
   },
 }))
 
