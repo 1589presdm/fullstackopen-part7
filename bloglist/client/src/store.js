@@ -1,12 +1,25 @@
 import { create } from 'zustand'
+import blogService from './services/blogs'
 
-const useBlogsStore = create((set) => ({
+const useBlogsStore = create((set, get) => ({
   blogs: [],
 
   actions: {
     initialize: (blogs) => set(() => ({ blogs })),
 
     add: (newBlog) => set((state) => ({ blogs: [...state.blogs, newBlog] })),
+
+    like: async (id) => {
+      const blog = get().blogs.find((b) => b.id === id)
+      const updatedBlog = await blogService.update(id, {
+        ...blog,
+        likes: blog.likes + 1,
+      })
+
+      set((state) => ({
+        blogs: state.blogs.map((b) => (b.id === id ? updatedBlog : b)),
+      }))
+    },
   },
 }))
 

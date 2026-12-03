@@ -15,7 +15,7 @@ import { useNotificationAction } from './useNotificationStore'
 import { useBlogs, useBlogsActions } from './store'
 
 const App = () => {
-  const { initialize, add } = useBlogsActions()
+  const { initialize, add, like } = useBlogsActions()
   const [user, setUser] = useState(null)
   const navigate = useNavigate()
   const blogs = useBlogs()
@@ -56,10 +56,7 @@ const App = () => {
   }
 
   const likeHandler = async (id) => {
-    const blogToUpdate = blogs.find((b) => b.id === id)
-    const updatedBlog = { ...blogToUpdate, likes: blogToUpdate.likes + 1 }
-    const returnedBlog = await blogService.update(id, updatedBlog)
-    setBlogs(blogs.map((blog) => (blog.id !== id ? blog : returnedBlog)))
+    await like(id)
   }
 
   const removeHandler = async (id) => {
