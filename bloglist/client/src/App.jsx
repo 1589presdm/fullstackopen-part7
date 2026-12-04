@@ -1,18 +1,26 @@
 import { useEffect } from 'react'
 import { Routes, Route, Link, useNavigate, Navigate } from 'react-router-dom'
-import { AppBar, Toolbar, Button } from '@mui/material'
+import { AppBar, Toolbar, Button, Typography } from '@mui/material'
 import Blog from './components/Blog'
 import blogService from './services/blogs'
 import loginService from './services/login'
+import usersService from './services/users'
 import { setToken } from './utils/token'
 import Notification from './components/Notification'
 import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import Bloglist from './components/BlogList'
+import UserList from './components/UserList'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
 import { useNotificationAction } from './useNotificationStore'
-import { useBlogs, useBlogsActions, useUser, useUserActions } from './store'
+import {
+  useBlogs,
+  useBlogsActions,
+  useUser,
+  useUserActions,
+  useUsers,
+} from './store'
 
 const App = () => {
   const { initialize, add, like, remove } = useBlogsActions()
@@ -20,11 +28,17 @@ const App = () => {
   const { setUser } = useUserActions()
   const navigate = useNavigate()
   const blogs = useBlogs()
+  const { initUsers } = useUserActions()
   const { setNotification, clear } = useNotificationAction()
+  const users = useUsers()
 
   useEffect(() => {
     blogService.getAll().then((blogs) => initialize(blogs))
   }, [initialize])
+
+  useEffect(() => {
+    usersService.getAll().then((users) => initUsers(users))
+  }, [initUsers])
 
   useEffect(() => {
     const loggedUserJSON = window.localStorage.getItem('loggedUser')
@@ -104,8 +118,14 @@ const App = () => {
     <>
       <AppBar position="static">
         <Toolbar>
+          <Typography variant="h6" sx={{ flexGrow: 1 }}>
+            Blog App
+          </Typography>
           <Button color="inherit" component={Link} to="/">
             Blogs
+          </Button>
+          <Button color="inherit" component={Link} to="/users">
+            Users
           </Button>
           {!user && (
             <Button color="inherit" component={Link} to="/login">
@@ -150,6 +170,7 @@ const App = () => {
             }
           />
           <Route path="/" element={<Bloglist blogs={blogs} />} />
+          <Route path="/users" element={<UserList users={users} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </ErrorBoundary>

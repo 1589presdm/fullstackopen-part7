@@ -33,10 +33,13 @@ export const useBlogsActions = () => useBlogsStore((state) => state.actions)
 
 const useUserStore = create((set) => ({
   user: null,
+  users: [],
   actions: {
     setUser: (user) => set(() => ({ user })),
+    initUsers: (users) => set(() => ({ users })),
   },
 }))
 
 export const useUserActions = () => useUserStore((state) => state.actions)
 export const useUser = () => useUserStore((state) => state.user)
+export const useUsers = () => useUserStore((state) => state.users)
