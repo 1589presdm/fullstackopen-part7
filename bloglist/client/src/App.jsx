@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Routes, Route, Link, useNavigate, Navigate } from 'react-router-dom'
 import { AppBar, Toolbar, Button, Typography } from '@mui/material'
 import Blog from './components/Blog'
+import User from './components/User'
 import blogService from './services/blogs'
 import loginService from './services/login'
 import usersService from './services/users'
@@ -171,6 +172,7 @@ const App = () => {
           />
           <Route path="/" element={<Bloglist blogs={blogs} />} />
           <Route path="/users" element={<UserList users={users} />} />
+          <Route path="/users/:id" element={<User users={users} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </ErrorBoundary>
