@@ -36,6 +36,27 @@ blogsRouter.post('/', userExtractor, async (request, response, next) => {
   }
 })
 
+blogsRouter.post('/:id/comments', async (request, response, next) => {
+  const { comment } = request.body
+
+  if (typeof comment !== 'string' || !comment.trim()) {
+    return response.status(400).json({ error: 'comment must be a non-empty' })
+  }
+
+  try {
+    const blog = await Blog.findById(request.params.id)
+    if (!blog) {
+      return response.status(404).json({ error: 'blog not found' })
+    }
+
+    blog.comments.push(comment)
+    const savedBlog = await blog.save()
+    response.status(200).json(savedBlog)
+  } catch (error) {
+    next(error)
+  }
+})
+
 blogsRouter.put('/:id', async (request, response, next) => {
   const { title, author, url, likes } = request.body
 
