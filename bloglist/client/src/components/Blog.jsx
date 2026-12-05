@@ -46,6 +46,17 @@ const Blog = ({ blogs, like, remove, userId }) => {
             </Button>
           )}
         </Box>
+        <Box sx={{ mt: 3 }}>
+          <Typography variant="h5" component="h3" gutterBottom>
+            comments
+          </Typography>
+
+          <ul>
+            {(blog.comments || []).map((comment, index) => (
+              <li key={index}>{comment}</li>
+            ))}
+          </ul>
+        </Box>
 
         {userId && blog.user?.id === userId && (
           <div>
