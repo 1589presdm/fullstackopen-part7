@@ -1,12 +1,26 @@
 import { useParams } from 'react-router-dom'
-import { Paper, Typography, Button, Box } from '@mui/material'
+import { Paper, Typography, Button, Box, TextField } from '@mui/material'
+import { useState } from 'react'
 
-const Blog = ({ blogs, like, remove, userId }) => {
+const Blog = ({ blogs, like, remove, userId, addComment }) => {
   const { id } = useParams()
   const blog = blogs.find((b) => b.id === id)
+  const [newComment, setNewComment] = useState('')
 
   if (!blog) {
     return <div>Blog not found or loading...</div>
+  }
+
+  const handleAddComment = async (event) => {
+    event.preventDefault()
+
+    try {
+      await addComment(blog.id, newComment)
+
+      setNewComment('')
+    } catch (error) {
+      console.error('Failed to add comment', error)
+    }
   }
 
   return (
@@ -46,10 +60,30 @@ const Blog = ({ blogs, like, remove, userId }) => {
             </Button>
           )}
         </Box>
-        <Box sx={{ mt: 3 }}>
+        <Box
+          component="form"
+          onSubmit={handleAddComment}
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2,
+            width: 150,
+            mt: 3,
+          }}
+        >
           <Typography variant="h5" component="h3" gutterBottom>
             comments
           </Typography>
+
+          <TextField
+            label="add a comment"
+            type="text"
+            value={newComment}
+            onChange={({ target }) => setNewComment(target.value)}
+          />
+          <Button type="submit" variant="contained">
+            add comment
+          </Button>
 
           <ul>
             {(blog.comments || []).map((comment, index) => (

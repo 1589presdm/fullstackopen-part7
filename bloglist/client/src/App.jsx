@@ -24,7 +24,7 @@ import {
 } from './store'
 
 const App = () => {
-  const { initialize, add, like, remove } = useBlogsActions()
+  const { initialize, add, like, remove, addComment } = useBlogsActions()
   const user = useUser()
   const { setUser } = useUserActions()
   const navigate = useNavigate()
@@ -115,6 +115,10 @@ const App = () => {
     navigate('/')
   }
 
+  const handleAddComment = async (id, comment) => {
+    await addComment(id, comment)
+  }
+
   return (
     <>
       <AppBar position="static">
@@ -167,6 +171,7 @@ const App = () => {
                 like={likeHandler}
                 remove={removeHandler}
                 userId={user?.id}
+                addComment={handleAddComment}
               />
             }
           />
