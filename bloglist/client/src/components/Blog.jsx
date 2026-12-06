@@ -46,7 +46,8 @@ const Blog = ({ blogs, like, remove, userId, addComment }) => {
           {blog.url}
         </Typography>
 
-        <Typography>Added by {blog.user?.name || 'Unknown user'}</Typography>
+        {/*<Typography>Added by {blog.user?.name || 'Unknown user'}</Typography>*/}
+        <Typography>Added by {blog.user.name}</Typography>
 
         <Box sx={{ mt: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
           <Typography>Likes: {blog.likes}</Typography>
@@ -100,7 +101,7 @@ const Blog = ({ blogs, like, remove, userId, addComment }) => {
               sx={{ mt: 3 }}
               onClick={() => remove(blog.id)}
             >
-              Remove
+              remove
             </Button>
           </div>
         )}

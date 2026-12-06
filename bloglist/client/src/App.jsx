@@ -129,14 +129,14 @@ const App = () => {
             Blog App
           </Typography>
           <Button color="inherit" component={Link} to="/">
-            Blogs
+            blogs
           </Button>
           <Button color="inherit" component={Link} to="/users">
-            Users
+            users
           </Button>
           {!user && (
             <Button color="inherit" component={Link} to="/login">
-              LogIn
+              login
             </Button>
           )}
           {user && (
@@ -146,7 +146,7 @@ const App = () => {
           )}
           {user && (
             <Button color="inherit" onClick={handleLogout}>
-              LogOut
+              logout
             </Button>
           )}
         </Toolbar>
