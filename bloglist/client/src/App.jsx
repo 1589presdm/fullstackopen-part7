@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Routes, Route, Link, useNavigate, Navigate } from 'react-router-dom'
 import { AppBar, Toolbar, Button, Typography } from '@mui/material'
+import { getUser, saveUser, removeUser } from './services/persistentUser'
 import Blog from './components/Blog'
 import User from './components/User'
 import blogService from './services/blogs'
@@ -42,24 +43,25 @@ const App = () => {
   }, [initUsers])
 
   useEffect(() => {
-    const loggedUserJSON = window.localStorage.getItem('loggedUser')
-    if (loggedUserJSON) {
-      const user = JSON.parse(loggedUserJSON)
+    const user = getUser()
+
+    if (user) {
       setUser(user)
       setToken(user.token)
     }
-  }, [])
+  }, [setUser])
 
   const handleLogout = () => {
-    window.localStorage.removeItem('loggedUser')
+    removeUser()
     setUser(null)
+    setToken(null)
     navigate('/')
   }
 
   const login = async (loginObject) => {
     try {
       const user = await loginService.login(loginObject)
-      window.localStorage.setItem('loggedUser', JSON.stringify(user))
+      saveUser(user)
       setToken(user.token)
       setUser(user)
       navigate('/')
